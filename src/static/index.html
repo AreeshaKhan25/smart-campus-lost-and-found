@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus Lost &amp; Found — COMSATS Wah</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">LF</div>
+        <div>
+          <h1>Smart Campus Lost &amp; Found</h1>
+          <p class="subtitle">COMSATS University Islamabad, Wah Campus • CSC 325</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="stats-strip" id="statsStrip">
+          <span class="stat-pill">Total: <strong id="statTotal">0</strong></span>
+          <span class="stat-pill stat-lost">Lost: <strong id="statLost">0</strong></span>
+          <span class="stat-pill stat-found">Found: <strong id="statFound">0</strong></span>
+          <span class="stat-pill stat-resolved">Resolved: <strong id="statResolved">0</strong></span>
+        </div>
+        <div id="userControls" class="user-controls hidden">
+          <span class="user-badge" id="currentUserBadge"></span>
+          <button type="button" class="btn btn-outline" id="logoutBtn">Logout</button>
+        </div>
+        <div id="guestControls" class="user-controls hidden">
+          <a href="/login" class="btn btn-outline">Sign In / Register</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <div class="workspace-grid">
+      <!-- Report Item Card -->
+      <section class="card report-card">
+        <div class="section-head">
+          <h2>Report Lost / Found Item</h2>
+          <span class="chip" id="authGateBadge">Checking session...</span>
+        </div>
+        <form id="reportForm" class="stack-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="itemType">Report Type *</label>
+              <select id="itemType" name="type">
+                <option value="lost">Lost Item</option>
+                <option value="found">Found Item</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="itemCategory">Category *</label>
+              <select id="itemCategory" name="category"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="itemName">Item Name *</label>
+            <input id="itemName" name="item_name" type="text" placeholder="e.g. COMSATS Student ID Card" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="itemLocation">Campus Location *</label>
+              <input id="itemLocation" name="location" type="text" placeholder="e.g. Academic Block A - Room 204" />
+            </div>
+            <div class="field">
+              <label for="itemDate">Date *</label>
+              <input id="itemDate" name="date" type="date" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="itemReporter">Reporter *</label>
+            <input id="itemReporter" name="reporter" type="text" placeholder="Your username or full name" />
+          </div>
+
+          <div class="field">
+            <label for="itemDescription">Description *</label>
+            <textarea id="itemDescription" name="description" rows="3" placeholder="Color, distinguishing marks, department, or contact note..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitReportBtn">Submit Report</button>
+          <div id="reportFeedback" class="feedback hidden" role="alert"></div>
+        </form>
+
+        <div id="matchAlertBox" class="match-box hidden">
+          <h3>Potential Matches Found</h3>
+          <ul id="matchAlertList"></ul>
+        </div>
+      </section>
+
+      <!-- Search & Browse Items Card -->
+      <section class="card search-card">
+        <div class="section-head">
+          <h2>Search Reported Items</h2>
+          <span class="muted" id="searchCountLabel">Loading items...</span>
+        </div>
+
+        <form id="searchForm" class="search-bar">
+          <input id="searchKeyword" type="search" placeholder="Search keyword (name, description, location, reporter)..." />
+          <select id="searchCategory">
+            <option value="">All Categories</option>
+          </select>
+          <select id="searchType">
+            <option value="">All Types</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+          <select id="searchStatus">
+            <option value="">All Statuses</option>
+            <option value="open">Open</option>
+            <option value="claimed">Claimed</option>
+            <option value="resolved">Resolved</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button type="button" class="btn btn-outline" id="resetSearchBtn">Reset</button>
+        </form>
+
+        <div id="itemsContainer" class="items-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Smart Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="/login.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <!-- Left Showcase Panel -->
+    <aside class="hero-panel">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="campus-tag">
+          <span class="pulse-dot"></span>
+          COMSATS University Islamabad • Wah Campus
+        </div>
+
+        <div class="brand-lockup">
+          <div class="crest">LF</div>
+          <div>
+            <h1>Smart Campus<br />Lost &amp; Found</h1>
+          </div>
+        </div>
+
+        <p class="hero-lead">
+          A unified portal for students and staff to report misplaced belongings,
+          discover opposite-type matches, and reunite items across campus blocks.
+        </p>
+
+        <div class="feature-stack">
+          <div class="feature-item">
+            <span class="feature-icon">01</span>
+            <div>
+              <strong>PBKDF2-SHA256 Protected Accounts</strong>
+              <p>Salted credential hashing with signed HMAC session verification.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">02</span>
+            <div>
+              <strong>Smart Cross-Match Alerts</strong>
+              <p>Automatically pairs lost reports against newly found items by category.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">03</span>
+            <div>
+              <strong>Real-Time Campus Search</strong>
+              <p>Filter by building, category, keyword, or claim status in milliseconds.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-metrics" id="heroMetrics">
+          <div class="metric-box">
+            <strong id="heroTotal">—</strong>
+            <span>Tracked Items</span>
+          </div>
+          <div class="metric-box">
+            <strong id="heroOpen">—</strong>
+            <span>Active Cases</span>
+          </div>
+          <div class="metric-box">
+            <strong id="heroResolved">—</strong>
+            <span>Resolved</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Auth Form Panel -->
+    <main class="form-panel">
+      <div class="auth-card">
+        <div class="card-top">
+          <div>
+            <h2 id="panelHeading">Welcome back</h2>
+            <p class="panel-sub" id="panelSubheading">Sign in with your campus portal account.</p>
+          </div>
+          <div class="mode-pills" role="tablist">
+            <button type="button" class="mode-btn active" id="tabLoginBtn" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" class="mode-btn" id="tabRegisterBtn" role="tab" aria-selected="false">Register</button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="input-group">
+            <label for="loginUsername">Username</label>
+            <input id="loginUsername" name="username" type="text" placeholder="Enter your username (e.g. areesha)" autocomplete="username" />
+          </div>
+
+          <div class="input-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="toggle-pw" id="toggleLoginPw" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div id="loginFeedback" class="feedback hidden" role="alert"></div>
+
+          <button type="submit" class="btn-submit">Sign In to Portal</button>
+
+          <div class="demo-drawer">
+            <div class="demo-header">Quick Demo Accounts</div>
+            <div class="demo-chips">
+              <button type="button" class="demo-chip" data-user="areesha" data-pass="campus123">
+                <strong>areesha</strong><span>Student</span>
+              </button>
+              <button type="button" class="demo-chip" data-user="bilal" data-pass="student123">
+                <strong>bilal</strong><span>Student</span>
+              </button>
+              <button type="button" class="demo-chip" data-user="admin" data-pass="admin123">
+                <strong>admin</strong><span>Desk Admin</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form hidden" novalidate>
+          <div class="input-group">
+            <label for="regUsername">Username</label>
+            <input id="regUsername" name="username" type="text" placeholder="3-32 characters (letters, digits, _)" autocomplete="username" />
+          </div>
+
+          <div class="input-group">
+            <label for="regFullName">Full Name</label>
+            <input id="regFullName" name="full_name" type="text" placeholder="e.g. Sara Tariq" autocomplete="name" />
+          </div>
+
+          <div class="input-group">
+            <label for="regPassword">Password</label>
+            <div class="password-wrap">
+              <input id="regPassword" name="password" type="password" placeholder="Minimum 6 characters" autocomplete="new-password" />
+              <button type="button" class="toggle-pw" id="toggleRegPw" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div id="registerFeedback" class="feedback hidden" role="alert"></div>
+
+          <button type="submit" class="btn-submit">Create Campus Account</button>
+        </form>
+
+        <div class="card-footer">
+          <a href="/?guest=1" class="guest-link">Browse reported items as guest &rarr;</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Runtime uses Python 3.10+ standard library only (zero external runtime dependencies).
+# Optional developer / test / report-generation packages:
+pytest>=8.0.0
+pillow>=10.0.0
+reportlab>=4.0.0
